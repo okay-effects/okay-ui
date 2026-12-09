@@ -281,3 +281,13 @@ chapters, `/okay-invest/learn-risk`), whose screens keep `Part.path` and the fac
 
 Beside `Part.path` (a screen's own URL, drawn by the face with `browserHistory`): that one names a screen for the
 history and a visit counter; `Address` is the program's — it reads where it was opened. First user: okay-migrant.
+
+## Series: a chart (planned 2026-12-09, for okay-remote's Monitor)
+
+`Part.series(title, unit, lines)`: a chart of named series over time — `lines` is a list of `(name, points)`, a point
+`(t, value)`, `t` in ms. The model holds the data; `OnFaces` makes it views faces already have (a group under the mark
+`series`, each series a text row `name: last value` under `series-line`, its points in the view's `data`), so a face
+of text prints the rows, and a face with a canvas (the page's skin, the iPhone's SwiftUI) draws the lines from `data`.
+No colours in the model: the skin picks them by series order; the table beside a chart is the existing `Part.table`.
+Done when: okay-remote's Monitor shows the same program on the page and in a terminal, and a test on `OnFaces`
+covers the group, the rows and the data.
