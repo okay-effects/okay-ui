@@ -217,6 +217,16 @@ object Skin:
       |body .okay-mark-code .okay-text { margin: 0; padding: 0 14px; white-space: pre; font-family: inherit; }
       |body .okay-mark-code-line-current > .okay-text { background: color-mix(in srgb, var(--okay-accent) 16%,
       |  transparent); box-shadow: inset 3px 0 0 var(--okay-accent); }
+      |/* a chart (Part.series): the lines drawn by the face, one colour a series by order, a faint grid */
+      |body .okay-mark-series .okay-picture { height: auto; }
+      |body .okay-mark-series-0, body .okay-mark-series-key-0 { color: var(--okay-accent); }
+      |body .okay-mark-series-1, body .okay-mark-series-key-1 { color: #e86bd0; }
+      |body .okay-mark-series-2, body .okay-mark-series-key-2 { color: #f2b84b; }
+      |body .okay-mark-series-3, body .okay-mark-series-key-3 { color: #5ad17a; }
+      |body .okay-mark-series-4, body .okay-mark-series-key-4 { color: #b98cff; }
+      |body .okay-mark-series-5, body .okay-mark-series-key-5 { color: #ff8a5b; }
+      |body .okay-mark-series-grid { color: var(--okay-border); }
+      |body .okay-mark-series .okay-picture-label { font-size: 9px; fill: var(--okay-muted); }
       |body .okay-form input[type="checkbox"] { width: 22px; height: 22px; padding: 0; align-self: flex-start;
       |  margin: 8px 0;
       |  accent-color: var(--okay-accent); }

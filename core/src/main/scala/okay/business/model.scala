@@ -267,6 +267,14 @@ object model:
     def code(text: String, current: Int*): Part = Code(text.split("\n", -1).toList, current.toSet, None)
     def code(title: String, lines: List[String], current: Set[Int]): Part =
       Code(lines, current, Option(title).filter(_.nonEmpty))
+    /** A CHART OF NAMED SERIES over time — a machine's CPU, a model server's tokens a second: each series its name and
+     * its points `(t, value)` (`t` in any steady unit, ms); `max` fixes the top of the scale (0: the highest value +10%),
+     * the bottom is 0. A face with pictures draws the lines (`View.Picture.Line`), every face lists the series with their
+     * last value beneath */
+    final case class Series(title: Option[String], unit: String, max: Double,
+      lines: List[(String, Vector[(Double, Double)])]) extends Part
+    def series(title: String, unit: String = "", max: Double = 0)(lines: (String, Vector[(Double, Double)])*): Part =
+      Series(Option(title).filter(_.nonEmpty), unit, max, lines.toList)
     /** A TREE TO OPEN AND CLOSE — a program's terms, a document's parts: each node its label, its key (the same node
      * keeps it from screen to screen), whether it starts open, whether it is the current one, its children; a page
      * opens and closes a node by a click and keeps what the person opened while the tree is shown again */

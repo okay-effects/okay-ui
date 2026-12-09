@@ -122,6 +122,29 @@ object OnFaces:
     // skin keeps their spaces and sets them in its monospace, a face of text shows them as they are
     case Part.Code(lines, current, title) => List(View.Marked("code", View.Group(title, lines.zipWithIndex.map((l, i) =>
         View.Marked(if current(i) then "code-line-current" else "code-line", View.Text(l))).toVector)))
+    // A CHART: a picture of lines (`View.Picture.Line`, one a series, the marks `series-0`… by order; the grid `series-grid`)
+    // and beneath it each series by name with its last value, under `series-key-<i>` — so a face with no pictures still
+    // shows the numbers
+    case Part.Series(title, unit, max, lines) =>
+      def num(d: Double) = if math.abs(d) >= 100 || d == d.floor then f"$d%.0f" else if math.abs(d) >= 10 then f"$d%.1f" else f"$d%.2f"
+      val all = lines.flatMap(_._2)
+      val top = if max > 0 then max else math.max(all.map(_._2).maxOption.getOrElse(0.0) * 1.1, 1e-9)
+      val (t0, t1) = (all.map(_._1).minOption.getOrElse(0.0), all.map(_._1).maxOption.getOrElse(1.0))
+      val (x0, x1, y0, y1) = (34.0, 316.0, 112.0, 8.0) // the plot's left, right, bottom (value 0), top (value top)
+      def px(t: Double) = if t1 == t0 then x1 else x0 + (x1 - x0) * (t - t0) / (t1 - t0)
+      def py(v: Double) = y0 + (y1 - y0) * math.max(0.0, math.min(v, top)) / top
+      val grid = Vector(0.0, 0.5, 1.0).flatMap { f =>
+        val y = py(top * f)
+        Vector[View.Picture.Shape](View.Picture.Line(Vector(x0 -> y, x1 -> y), "series-grid", ""),
+          View.Picture.Label(x0 - 4, y - 2, num(top * f), "end")) }
+      val drawn = lines.zipWithIndex.collect { case ((name, ps), i) if ps.size > 1 =>
+        View.Picture.Line(ps.sortBy(_._1).map((t, v) => px(t) -> py(v)), s"series-${i % 6}", name): View.Picture.Shape }
+      val last = lines.map((name, ps) => name -> ps.sortBy(_._1).lastOption.map(_._2))
+      val words = title.fold("")(_ + ": ") + last.map((n, v) => s"$n ${v.fold("-")(num)}$unit").mkString(", ")
+      val keys = last.zipWithIndex.map { case ((n, v), i) =>
+        View.Marked(s"series-key-${i % 6}", View.Text(s"▬ $n: ${v.fold("-")(num)}$unit")): View }
+      List(View.Marked("series", View.Group(title, Vector(
+        View.Picture(320, 120, (grid ++ drawn).toVector, words)) ++ keys)))
     // A TREE: each node under the mark `tree-node` (`tree-node-open`, `-current` added), its key a mark of its own
     // (`tree-key-<key>`) a page reads to keep what was opened; its label, then its children under `tree-children`
     case Part.Tree(title, roots) =>

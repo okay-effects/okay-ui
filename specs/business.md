@@ -282,12 +282,13 @@ chapters, `/okay-invest/learn-risk`), whose screens keep `Part.path` and the fac
 Beside `Part.path` (a screen's own URL, drawn by the face with `browserHistory`): that one names a screen for the
 history and a visit counter; `Address` is the program's — it reads where it was opened. First user: okay-migrant.
 
-## Series: a chart (planned 2026-12-09, for okay-remote's Monitor)
+## Series: a chart (2026-12-09, for okay-remote's Monitor)
 
-`Part.series(title, unit, lines)`: a chart of named series over time — `lines` is a list of `(name, points)`, a point
-`(t, value)`, `t` in ms. The model holds the data; `OnFaces` makes it views faces already have (a group under the mark
-`series`, each series a text row `name: last value` under `series-line`, its points in the view's `data`), so a face
-of text prints the rows, and a face with a canvas (the page's skin, the iPhone's SwiftUI) draws the lines from `data`.
-No colours in the model: the skin picks them by series order; the table beside a chart is the existing `Part.table`.
-Done when: okay-remote's Monitor shows the same program on the page and in a terminal, and a test on `OnFaces`
-covers the group, the rows and the data.
+`Part.series(title, unit, max)(name -> points*)`: a chart of named series over time — a point `(t, value)`, `t` in ms or any
+steady unit; `max` fixes the top of the scale (0: the highest value + 10%), the bottom is 0. `OnFaces` makes a group under
+the mark `series`: a `View.Picture` (okay-faces, `Picture.Line`: a faint grid under `series-grid`, one line a series
+under `series-0`…`series-5` by order, the scale's numbers as labels) and beneath it each series by name with its last
+value (`series-key-<i>`), so a face with no pictures — the terminal, MCP — shows the numbers; the picture's `text` says
+them too. The skin colours the marks by order; the model holds no colour. The table beside a chart is `Part.table`.
+Tests: `SeriesSuite` (the lines' scale, the keys, no points, one point, the skin's marks). Needs okay-faces with
+`Picture.Line` (republished 0.1.0).
